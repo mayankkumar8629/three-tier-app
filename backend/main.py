@@ -66,5 +66,9 @@ def delete():
 def health():
     return jsonify({'status': 'ok'}), 200
 
+@app.route('/', methods=['GET'])
+def hello_world():
+    return jsonify({'message': 'Hello, World!'}), 200
+
 if __name__ == '__main__':
     app.run(host="0.0.0.0", port=os.getenv("PORT", 5000), debug=True)
